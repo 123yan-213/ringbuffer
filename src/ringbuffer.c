@@ -24,6 +24,7 @@ uint16_t rb_count(ringbuf_t *rb)
 bool rb_write(ringbuf_t *rb, uint8_t data)
 {
     if (rb_is_full(rb)) {
+        printf("master: rb full warning\n");
         return false;
     }
     rb->buf[rb->wr] = data;
